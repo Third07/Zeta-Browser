@@ -173,7 +173,7 @@ public class MainActivity extends Activity {
                     tab.url = url;
                     if (tab == activeTab) {
                         if (!address.hasFocus()) address.setText(url);
-                        back.setEnabled(s.canGoBack()); forward.setEnabled(s.canGoForward());
+                        back.setEnabled(tab.canGoBack); forward.setEnabled(tab.canGoForward);
                     }
                     if (!tab.privateMode && url != null && url.startsWith("http")) saveHistory(url);
                 });
@@ -229,8 +229,8 @@ public class MainActivity extends Activity {
         browser.setSession(tab.session);
         address.setText(tab.url == null ? "" : tab.url);
         tabsButton.setText(String.valueOf(tabs.size()));
-        back.setEnabled(tab.session.canGoBack());
-        forward.setEnabled(tab.session.canGoForward());
+        back.setEnabled(tab.canGoBack);
+        forward.setEnabled(tab.canGoForward);
         progress.setVisibility(View.GONE);
     }
 
