@@ -99,7 +99,6 @@ public class MainActivity extends Activity {
 
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progress.setMax(100);
-        progress.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.rgb(55, 150, 255)));
         progress.setVisibility(View.GONE);
         root.addView(progress, new LinearLayout.LayoutParams(-1, dp(2)));
 
@@ -126,7 +125,6 @@ public class MainActivity extends Activity {
         b.setTextSize(19);
         b.setTextColor(Color.WHITE);
         b.setAllCaps(false);
-        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(34,38,46)));
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(42), 1);
         p.setMargins(dp(3), 0, dp(3), 0);
         parent.addView(b, p);
@@ -140,14 +138,22 @@ public class MainActivity extends Activity {
     }
 
     private void initializeEngine() {
-        GeckoRuntimeSettings settings = new GeckoRuntimeSettings.Builder(this)
-                .javaScriptEnabled(true)
-                .build();
-        runtime = GeckoRuntime.create(this, settings);
-        session = new GeckoSession();
+        GeckoRuntimeSettings settings = new GeckoRuntimeSettings.Builder().build();
+        runtime = GeckoRuntime.create(getApplicationContext(), settings);
+        session = new GeckoSession(new org.mozilla.geckoview.GeckoSessionSettings.Builder()
+                .userAgentMode(org.mozilla.geckoview.GeckoSessionSettings.USER_AGENT_MODE_MOBILE)
+                .viewportMode(org.mozilla.geckoview.GeckoSessionSettings.VIEWPORT_MODE_MOBILE)
+                .displayMode(org.mozilla.geckoview.GeckoSessionSettings.DISPLAY_MODE_BROWSER)
+                .build());
         session.open(runtime);
         browser.setSession(session);
         session.setNavigationDelegate(new GeckoSession.NavigationDelegate() {
+            @Override public void onCanGoBack(GeckoSession s, boolean value) {
+                runOnUiThread(() -> back.setEnabled(value));
+            }
+            @Override public void onCanGoForward(GeckoSession s, boolean value) {
+                runOnUiThread(() -> forward.setEnabled(value));
+            }
             @Override public void onLocationChange(GeckoSession s, String url,
                     java.util.List<GeckoSession.PermissionDelegate.ContentPermission> perms) {
                 runOnUiThread(() -> {
