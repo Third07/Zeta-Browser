@@ -160,7 +160,8 @@ public class MainActivity extends Activity {
         session.open(runtime);
         session.setNavigationDelegate(new GeckoSession.NavigationDelegate() {
             @Override public void onCanGoBack(GeckoSession s, boolean value) {
-                BrowserTab t = findTab(s); if (t != null) t.canGoBack = value;\n                if (s == activeSession()) runOnUiThread(() -> back.setEnabled(value));
+                BrowserTab t = findTab(s); if (t != null) t.canGoBack = value;
+                if (s == activeSession()) runOnUiThread(() -> back.setEnabled(value));
             }
             @Override public void onCanGoForward(GeckoSession s, boolean value) {
                 BrowserTab t = findTab(s); if (t != null) t.canGoForward = value;\n                if (s == activeSession()) runOnUiThread(() -> forward.setEnabled(value));
