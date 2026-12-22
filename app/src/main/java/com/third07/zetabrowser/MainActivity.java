@@ -162,12 +162,6 @@ public class MainActivity extends Activity {
                     forward.setEnabled(s.canGoForward());
                 });
             }
-            @Override public void onCanGoBack(GeckoSession s, boolean canGoBack) {
-                runOnUiThread(() -> back.setEnabled(canGoBack));
-            }
-            @Override public void onCanGoForward(GeckoSession s, boolean canGoForward) {
-                runOnUiThread(() -> forward.setEnabled(canGoForward));
-            }
         });
         session.setProgressDelegate(new GeckoSession.ProgressDelegate() {
             @Override public void onPageStart(GeckoSession s, String url) {
