@@ -57,6 +57,8 @@ public class MainActivity extends Activity {
         String url = HOME;
         String title = "New tab";
         boolean privateMode;
+        boolean canGoBack;
+        boolean canGoForward;
         BrowserTab(GeckoSession s, boolean p) { session = s; privateMode = p; }
         String label() { return (privateMode ? "Incognito · " : "") + title; }
     }
@@ -148,20 +150,20 @@ public class MainActivity extends Activity {
 
     private GeckoSession newSession(boolean privateMode) {
         GeckoSession session = new GeckoSession(
-                new GeckoSession.GeckoSessionSettings.Builder()
-                        .userAgentMode(GeckoSession.GeckoSessionSettings.USER_AGENT_MODE_MOBILE)
-                        .viewportMode(GeckoSession.GeckoSessionSettings.VIEWPORT_MODE_MOBILE)
-                        .displayMode(GeckoSession.GeckoSessionSettings.DISPLAY_MODE_BROWSER)
+                new org.mozilla.geckoview.GeckoSessionSettings.Builder()
+                        .userAgentMode(org.mozilla.geckoview.GeckoSessionSettings.USER_AGENT_MODE_MOBILE)
+                        .viewportMode(org.mozilla.geckoview.GeckoSessionSettings.VIEWPORT_MODE_MOBILE)
+                        .displayMode(org.mozilla.geckoview.GeckoSessionSettings.DISPLAY_MODE_BROWSER)
                         .usePrivateMode(privateMode)
                         .useTrackingProtection(adProtection)
                         .build());
         session.open(runtime);
         session.setNavigationDelegate(new GeckoSession.NavigationDelegate() {
             @Override public void onCanGoBack(GeckoSession s, boolean value) {
-                if (s == activeSession()) runOnUiThread(() -> back.setEnabled(value));
+                BrowserTab t = findTab(s); if (t != null) t.canGoBack = value;\n                if (s == activeSession()) runOnUiThread(() -> back.setEnabled(value));
             }
             @Override public void onCanGoForward(GeckoSession s, boolean value) {
-                if (s == activeSession()) runOnUiThread(() -> forward.setEnabled(value));
+                BrowserTab t = findTab(s); if (t != null) t.canGoForward = value;\n                if (s == activeSession()) runOnUiThread(() -> forward.setEnabled(value));
             }
             @Override public void onLocationChange(GeckoSession s, String url,
                     List<GeckoSession.PermissionDelegate.ContentPermission> perms) {
@@ -429,7 +431,7 @@ public class MainActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        if (activeTab != null && activeTab.session.canGoBack()) activeTab.session.goBack();
+        if (activeTab != null && activeTab.canGoBack) activeTab.session.goBack();
         else if (tabs.size() > 1) closeTab(activeTab);
         else super.onBackPressed();
     }
