@@ -35,6 +35,9 @@ public class MainActivity extends Activity {
     private ProgressBar progress;
     private Button back, forward, refresh, tabs;
     private int tabCount = 1;
+    private boolean canGoBack = false;
+    private boolean canGoForward = false;
+    private String currentUrl = HOME;
     private static final String HOME = "https://www.google.com/";
 
     @Override public void onCreate(Bundle state) {
@@ -149,17 +152,20 @@ public class MainActivity extends Activity {
         browser.setSession(session);
         session.setNavigationDelegate(new GeckoSession.NavigationDelegate() {
             @Override public void onCanGoBack(GeckoSession s, boolean value) {
+                canGoBack = value;
                 runOnUiThread(() -> back.setEnabled(value));
             }
             @Override public void onCanGoForward(GeckoSession s, boolean value) {
+                canGoForward = value;
                 runOnUiThread(() -> forward.setEnabled(value));
             }
             @Override public void onLocationChange(GeckoSession s, String url,
                     java.util.List<GeckoSession.PermissionDelegate.ContentPermission> perms) {
                 runOnUiThread(() -> {
                     if (!address.hasFocus()) address.setText(url);
-                    back.setEnabled(s.canGoBack());
-                    forward.setEnabled(s.canGoForward());
+                    currentUrl = url;
+                    back.setEnabled(canGoBack);
+                    forward.setEnabled(canGoForward);
                 });
             }
         });
@@ -224,14 +230,14 @@ public class MainActivity extends Activity {
             else if (which == 2) {
                 Intent share = new Intent(Intent.ACTION_SEND);
                 share.setType("text/plain");
-                share.putExtra(Intent.EXTRA_TEXT, session.getCurrentUri());
+                share.putExtra(Intent.EXTRA_TEXT, currentUrl);
                 startActivity(Intent.createChooser(share, "Share page"));
             } else Toast.makeText(this, "This feature is coming in a later build.", Toast.LENGTH_SHORT).show();
         }).show();
     }
 
     @Override public void onBackPressed() {
-        if (session != null && session.canGoBack()) session.goBack();
+        if (session != null && canGoBack) session.goBack();
         else super.onBackPressed();
     }
 
