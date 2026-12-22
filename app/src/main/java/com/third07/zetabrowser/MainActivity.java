@@ -164,7 +164,8 @@ public class MainActivity extends Activity {
                 if (s == activeSession()) runOnUiThread(() -> back.setEnabled(value));
             }
             @Override public void onCanGoForward(GeckoSession s, boolean value) {
-                BrowserTab t = findTab(s); if (t != null) t.canGoForward = value;\n                if (s == activeSession()) runOnUiThread(() -> forward.setEnabled(value));
+                BrowserTab t = findTab(s); if (t != null) t.canGoForward = value;
+                if (s == activeSession()) runOnUiThread(() -> forward.setEnabled(value));
             }
             @Override public void onLocationChange(GeckoSession s, String url,
                     List<GeckoSession.PermissionDelegate.ContentPermission> perms) {
