@@ -42,8 +42,10 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setStatusBarColor(Color.rgb(18, 20, 25));
-        getWindow().setNavigationBarColor(Color.rgb(18, 20, 25));
+        if (android.os.Build.VERSION.SDK_INT >= 21) {
+            getWindow().setStatusBarColor(Color.rgb(18, 20, 25));
+            getWindow().setNavigationBarColor(Color.rgb(18, 20, 25));
+        }
         buildInterface();
         initializeEngine();
         String initial = getIntent() != null && getIntent().getData() != null
