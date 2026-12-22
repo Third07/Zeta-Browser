@@ -327,12 +327,7 @@ public class MainActivity extends Activity {
         Toast.makeText(this, adProtection ?
                 "Tracking protection enabled for new tabs" :
                 "Tracking protection disabled for new tabs", Toast.LENGTH_LONG).show();
-        if (activeTab != null) {
-            String url = activeTab.url;
-            boolean priv = activeTab.privateMode;
-            closeTab(activeTab);
-            createTab(priv, url);
-        }
+
     }
 
     private void saveHistory(String url) {
