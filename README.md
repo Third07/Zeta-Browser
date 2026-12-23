@@ -20,4 +20,11 @@ No engine that can run on Android 4.4 can guarantee compatibility with every cur
 
 ## Status
 
-Initial project setup. Browser engine selection and build pipeline are next.
+Version 0.2.0, built on GeckoView 118 for 32-bit ARM (the SH-01G).
+
+- Tabs and private tabs, restored after the app is closed; at most 3 pages stay loaded to save memory
+- Bookmarks, history, downloads, find in page, desktop site, share
+- Choice of search engine and tracker blocking
+- Page dialogs, drop-down lists, date and file pickers, full-screen video
+
+GeckoView 118 no longer receives security fixes. Avoid using this browser for banking or important accounts.
